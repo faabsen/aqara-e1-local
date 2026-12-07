@@ -1,0 +1,28 @@
+# Turns the E1 status LED off while privacy mode is on, and back on afterwards.
+alias: "Aqara E1: Status LED follows privacy mode"
+mode: queued
+triggers:
+  - trigger: state
+    entity_id: switch.aqara_camera_e1_privacy_mode
+    to: "on"
+    id: privacy_on
+  - trigger: state
+    entity_id: switch.aqara_camera_e1_privacy_mode
+    to: "off"
+    id: privacy_off
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: privacy_on
+        sequence:
+          - action: switch.turn_off
+            target:
+              entity_id: switch.aqara_camera_e1_status_led
+      - conditions:
+          - condition: trigger
+            id: privacy_off
+        sequence:
+          - action: switch.turn_on
+            target:
+              entity_id: switch.aqara_camera_e1_status_led

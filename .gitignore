@@ -1,0 +1,35 @@
+# Secrets - real broker login lives only on the camera / your machine
+camera/mqtt.conf
+mqtt.conf
+
+# Build outputs (static ARMv7 binaries) - rebuild with ./build_tools.sh
+bin/
+motorctl
+motorctl2
+motorctl3
+aibus
+
+# Aqara firmware and anything extracted from it (proprietary, never commit)
+*.bin
+*.sqsh
+_ext/
+rootfs/
+fw*.bin
+
+# Flash backups (contain the unique FAC partition: Wi-Fi MAC + RF calibration)
+e1_backup_*/
+*.nanddump
+
+# Captured logs / scans from your own network
+bootlog*.txt
+*_out.txt
+nmap_*.txt
+hap_txt.txt
+
+# Misc
+.DS_Store
+*.bak
+*.bak.*
+__pycache__/
+*.pyc
+blobs/

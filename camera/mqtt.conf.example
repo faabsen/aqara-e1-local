@@ -1,0 +1,7 @@
+# Copy to /data/ptz/mqtt.conf on the camera (chmod 600). Sourced by ptz_bridge.sh.
+HOST=192.168.1.2        # Home Assistant / Mosquitto broker
+PORT=1883
+USER=aqara-e1           # dedicated Mosquitto login for the camera
+PASS=change-me
+SPAN=5000               # motor speed: us per half-step (1000..10000, stock 10080)
+# NTP="192.168.1.1"     # optional: NTP server(s) for the offline clock (default: 192.168.178.1)
